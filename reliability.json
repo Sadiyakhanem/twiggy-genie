@@ -1,0 +1,47 @@
+{
+  "steps": [
+    {
+      "message": "Make it two",
+      "content": "Done. Your cart now contains 2 Mysore Masala Dosa.",
+      "tools": [
+        "view_cart",
+        "add_to_cart"
+      ],
+      "errors": [],
+      "pass": true,
+      "quantity": 2,
+      "spice": 4,
+      "originalSpice": 4
+    },
+    {
+      "message": "Swap both for a less spicy vegetarian dish from this same restaurant, keep two",
+      "content": "Done. I've swapped the Mysore Masala Dosa for 2 Idli Sambar (Regular).",
+      "tools": [
+        "view_cart",
+        "get_menu",
+        "add_to_cart"
+      ],
+      "errors": [],
+      "pass": true,
+      "quantity": 2,
+      "spice": 0,
+      "originalSpice": 4
+    },
+    {
+      "mcpEdit": true,
+      "quantity": 2,
+      "original": 4,
+      "replacement": 1
+    },
+    {
+      "simulatedApprovals": 2,
+      "replayRejected": true,
+      "totalPaise": 1715000,
+      "cancelled": true
+    },
+    {
+      "timeoutVerified": true,
+      "elapsedMs": 66
+    }
+  ]
+}
