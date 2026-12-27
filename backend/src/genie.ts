@@ -77,7 +77,6 @@ export const chat: RequestHandler = async (req, res) => {
   });
   const send = (event: object) =>
     !res.writableEnded && res.write(JSON.stringify(event) + "\n");
-  let stage = "mcp_connect";
   try {
     await client.connect(
       new StreamableHTTPClientTransport(
@@ -95,7 +94,6 @@ export const chat: RequestHandler = async (req, res) => {
         },
       ),
     );
-    stage = "model_setup";
     const attemptedEdits = new Set<string>();
     const tools = Object.fromEntries(
       permitted.map((name) => [
@@ -274,7 +272,6 @@ export const chat: RequestHandler = async (req, res) => {
         });
       },
     });
-    stage = "model_stream";
     let answer = "";
     for await (const chunk of response.textStream) {
       answer += chunk;
@@ -311,11 +308,9 @@ export const chat: RequestHandler = async (req, res) => {
         );
       if (notes.length) send({ text: "\n\n" + notes.join(" ") });
     }
-  } catch (error) {
+  } catch {
     send({
       error: "Genie lost the connection. Review your cart before retrying.",
-      stage,
-      kind: error instanceof Error ? error.name : "Unknown",
     });
   } finally {
     deadline.removeEventListener("abort", handleTimeout);

@@ -166,12 +166,17 @@ function App() {
     sessionStorage.removeItem("jwt");
     location.reload();
   }
-  async function api(path: string, data?: any, method = data ? "POST" : "GET") {
+  async function api(
+    path: string,
+    data?: any,
+    method = data ? "POST" : "GET",
+    authToken = token,
+  ) {
     const response = await fetch(origin + "/api/" + path, {
       method,
       headers: {
         "Content-Type": "application/json",
-        Authorization: "Bearer " + token,
+        Authorization: "Bearer " + authToken,
       },
       body: JSON.stringify(data),
     });
@@ -264,6 +269,27 @@ function App() {
         sessionStorage.setItem("jwt", result.token);
         setToken(result.token);
       }
+    });
+  }
+  function tryDemo() {
+    void run(async () => {
+      const result = await api("eval/token", {
+        city: "Bengaluru",
+        diet: "veg",
+        allergens: [],
+        budget: 500,
+      });
+      const demoProfile = await api(
+        "profile",
+        { address: "Simulated demo delivery address, Bengaluru" },
+        "PATCH",
+        result.token,
+      );
+      const demoCart = await api("commerce/view_cart", {}, "POST", result.token);
+      sessionStorage.setItem("jwt", result.token);
+      setUser(demoProfile);
+      setCart(demoCart);
+      setToken(result.token);
     });
   }
   const fields = (
@@ -398,6 +424,19 @@ function App() {
                 ? "Already registered? Log in"
                 : "Create an account"}
           </button>
+          {!profile && (
+            <>
+              <button
+                type="button"
+                className="demo-button"
+                disabled={busy}
+                onClick={tryDemo}
+              >
+                Try Demo
+              </button>
+              <small>Start with a fresh simulated profile. No email or password needed.</small>
+            </>
+          )}
           {profile && (
             <button type="button" onClick={logout}>
               <LogOut size={16} /> Log out

@@ -370,6 +370,15 @@ small {
 .auth h1 {
   font-size: 34px;
 }
+.auth .demo-button {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: #fff0e3;
+  margin-top: 14px;
+}
+.auth form > small {
+  text-align: center;
+}
 @media (max-width: 720px) {
   .auth-with-intro {
     display: block;
