@@ -4,6 +4,28 @@
 
 Built for India AI Open — Round 2
 
+## Submission demo and public MCP
+
+The [local browser walkthrough](./docs/demo/01-try-demo.png) uses **Try Demo** with a fresh isolated profile, the configured Gemini model and the seeded Atlas database. Food orders and delivery updates are simulated; no real payment is collected. The screenshots were captured on 27 December 2026 in Mumbai, where restaurants were open at capture time:
+
+1. [Try Demo without personal credentials](./docs/demo/01-try-demo.png)
+2. [Gemini food discovery and live menu cards](./docs/demo/02-gemini-discovery.png)
+3. [Cart update](./docs/demo/03-cart-update.png)
+4. [Explicit human order confirmation](./docs/demo/04-human-confirmation.png)
+5. [Simulated order tracking after placement](./docs/demo/05-simulated-tracking.png)
+
+![Gemini food discovery in the local browser](./docs/demo/02-gemini-discovery.png)
+
+**Production MCP endpoint:** `https://twiggy-genie-backend-bay.vercel.app/mcp` (Streamable HTTP, authenticated with a per-user bearer token). Create a fresh evaluation user and token with:
+
+```bash
+curl -X POST https://twiggy-genie-backend-bay.vercel.app/api/eval/token \
+  -H 'Content-Type: application/json' \
+  -d '{"diet":"veg","allergens":[],"city":"Mumbai","budget":500}'
+```
+
+Use the returned `token` as `Authorization: Bearer <token>` in your MCP client. The endpoint exposes `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order` and `cancel_order`. For checkout through an evaluation token, set a simulated address with authenticated `PATCH /api/profile`; Try Demo does this automatically. A fresh production MCP client independently completed discovery, search, cart, preview, confirmed placement, tracking and cancellation on 27 December 2026.
+
 ## 01. Problem Statement
 
 Food-ordering platforms offer thousands of choices, but finding the right meal still requires significant manual effort.
