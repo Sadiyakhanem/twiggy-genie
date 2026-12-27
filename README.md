@@ -3,7 +3,7 @@
 **Less scrolling. More conversation. Smarter food ordering.**
 
 Built for India AI Open — Round 2
-
+EXPLORE TWIGGY GENIE : https://twiggy-geniee-eight.vercel.app/
 ## Submission demo and public MCP
 
 The [local browser walkthrough](./docs/demo/01-try-demo.png) uses **Try Demo** with a fresh isolated profile, the configured Gemini model and the seeded Atlas database. Food orders and delivery updates are simulated; no real payment is collected. The screenshots were captured on 27 December 2026 in Mumbai, where restaurants were open at capture time:
