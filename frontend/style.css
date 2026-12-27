@@ -326,8 +326,39 @@ small {
   padding: 16px;
 }
 .auth {
-  background:
-    radial-gradient(ellipse at top left, #ffe0c3, transparent 55%), #faf7f1;
+  background: radial-gradient(ellipse at top left, #ffe0c3, transparent 55%), #faf7f1;
+  overflow: auto;
+}
+.auth-with-intro {
+  grid-template-columns: minmax(0, 410px) minmax(0, 440px);
+  gap: clamp(24px, 5vw, 72px);
+  justify-content: center;
+}
+.auth-intro {
+  padding: 24px 8px;
+  display: block;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+.auth-intro .auth-eyebrow {
+  color: #b54617;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.03em;
+}
+.auth-intro h1 {
+  font-size: clamp(38px, 4vw, 54px);
+  margin: 14px 0 20px;
+}
+.auth-intro p {
+  line-height: 1.55;
+  margin: 14px 0;
+}
+.auth-with-intro form {
+  grid-column: -2 / -1;
 }
 .auth form,
 [role="dialog"] {
@@ -338,6 +369,25 @@ small {
 }
 .auth h1 {
   font-size: 34px;
+}
+@media (max-width: 720px) {
+  .auth-with-intro {
+    display: block;
+  }
+  .auth-intro,
+  .auth form {
+    width: min(440px, 100%);
+    margin: 0 auto;
+  }
+  .auth-intro {
+    padding: 8px 4px;
+  }
+  .auth-intro h1 {
+    font-size: 36px;
+  }
+  .auth form {
+    max-height: none;
+  }
 }
 label,
 fieldset {

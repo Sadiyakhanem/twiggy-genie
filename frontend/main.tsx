@@ -334,7 +334,26 @@ function App() {
   );
   if (!user || profile)
     return (
-      <main className="auth">
+      <main className={profile ? "auth" : "auth auth-with-intro"}>
+        {!profile && (
+          <section className="auth-intro" aria-labelledby="intro-title">
+            <p className="auth-eyebrow">Independent India AI Open hackathon demo</p>
+            <h1 id="intro-title">Meet Twiggy Genie</h1>
+            <p>
+              Find meals through a conversation, manage your cart, and review an
+              order before placing it.
+            </p>
+            <p>
+              Food orders and delivery updates in this demo are simulated. No
+              real payments are collected.
+            </p>
+            <p>
+              Accounts created here are for Twiggy Genie only. This independent
+              project is not affiliated with Swiggy or any other commercial food
+              platform.
+            </p>
+          </section>
+        )}
         <form onSubmit={submit}>
           <Brand />
           <h1>
