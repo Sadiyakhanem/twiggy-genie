@@ -259,3 +259,4 @@ const errors: ErrorRequestHandler = (err, _req, res, _next) => {
   res.status(500).json({ error: "Internal server error" });
 };
 app.use(errors);
+export default app;
